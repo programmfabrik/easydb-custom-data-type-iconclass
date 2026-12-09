@@ -2,7 +2,7 @@ class iconclassUpdate
 
   __start_update: ({server_config, plugin_config}) ->
       # Check if Iconclass-API is fully available. This will take at least 10 seconds. Dont panic.
-      testURL = 'https://jsontojsonp.gbv.de/?url=https%3A%2F%2Ficonclass.org%2F1.json'
+      testURL = 'https://iconclass.org/1.json'
       availabilityCheck_xhr = new (CUI.XHR)(url: testURL)
       availabilityCheck_xhr.start()
       .done((data, status, statusText) ->
@@ -67,7 +67,7 @@ class iconclassUpdate
         uriEncoded = uriEncoded.replace('http:', 'https:')
         uriEncoded = uriEncoded.replace(/ /g, "%20")
         uriEncoded = uriEncoded.replace(/,/g, "%2C")
-        uri = 'https://jsontojsonp.gbv.de/?url='  + CUI.encodeURIComponentNicely(uriEncoded) + '.json'
+        uri = uriEncoded + '.json'
 
         deferred = new CUI.Deferred()
         extendedInfo_xhr = new (CUI.XHR)(url: uri)
